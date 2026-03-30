@@ -2,6 +2,7 @@ import * as React from 'react';
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu';
 import { cva } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 import { cn } from '@/lib/utils';
 
@@ -77,7 +78,31 @@ const NavigationMenuContent = React.forwardRef<
 ));
 NavigationMenuContent.displayName = NavigationMenuPrimitive.Content.displayName;
 
-const NavigationMenuLink = NavigationMenuPrimitive.Link;
+// Adjust menu text color for dark mode to black
+const NavigationMenuLink = React.forwardRef<
+  React.ElementRef<typeof NavigationMenuPrimitive.Link>,
+  React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Link> & {
+    href: string;
+  }
+>(({ className, href, ...props }, ref) => {
+  const pathname = usePathname();
+  const isActive = pathname === href;
+
+  return (
+    <NavigationMenuPrimitive.Link
+      ref={ref}
+      href={href}
+      className={cn(
+        isActive
+          ? 'bg-accent text-accent-foreground'
+          : 'text-foreground dark:text-black', // Set text to black in dark mode
+        className
+      )}
+      {...props}
+    />
+  );
+});
+NavigationMenuLink.displayName = NavigationMenuPrimitive.Link.displayName;
 
 const NavigationMenuViewport = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Viewport>,

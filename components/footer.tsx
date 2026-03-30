@@ -67,19 +67,18 @@ export function Footer() {
               <div className="absolute -inset-2 rounded-full opacity-25 animate-ping bg-gradient-to-r from-primary via-secondary to-primary"></div>
             </div>
             {[ 
-              "© 2024 Folio Motion. All rights reserved.",
-              "Created by ANIRUDDHA ADAK",
-              "Phone: +917029155691",
-              "Email: aniruddhaadak80@gmail.com"
+              "© 2026 Portfolio. Merci d'avoir visité mon portfolio.",
+              "Mobile: +261 34 44 372 24",
+              "Mail: ramanoarisonaime15@gmail.com"
             ].map((text, index) => (
               <p
                 key={index}
                 className={`mt-1 text-sm font-medium ${textColors[index]} transition-colors duration-500 ease-in-out animate-pulse hover:scale-105 transform`}
               >
                 {text.startsWith('Phone:') ? (
-                  <>Phone: <a href="tel:+917029155691" className="hover:underline hover:text-primary transition-colors duration-300">+917029155691</a></>
+                  <>Phone: <a href="tel:+261344437224" className="hover:underline hover:text-primary transition-colors duration-300">+917029155691</a></>
                 ) : text.startsWith('Email:') ? (
-                  <>Email: <a href="mailto:aniruddhaadak80@gmail.com" className="hover:underline hover:text-primary transition-colors duration-300">aniruddhaadak80@gmail.com</a></>
+                  <>Email: <a href="mailto:ramanoarisonaime15@gmail.com" className="hover:underline hover:text-primary transition-colors duration-300">aniruddhaadak80@gmail.com</a></>
                 ) : text}
               </p>
             ))}
@@ -87,10 +86,10 @@ export function Footer() {
           <div className="flex flex-col items-center space-y-4">
             <div className="flex space-x-4">
               {[ 
-                { icon: Github, href: "https://github.com/aniruddhaadak80", color: "text-purple-500" },
-                { icon: Linkedin, href: "https://linkedin.com/in/aniruddha-adak", color: "text-blue-500" },
-                { icon: Twitter, href: "https://twitter.com/aniruddha_adak", color: "text-sky-500" },
-                { icon: Mail, href: "mailto:aniruddhaadak80@gmail.com", color: "text-red-500" },
+                { icon: Github, href: "https://github.com", color: "text-purple-500" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/aim%C3%A9-ramanoarison-482027280/", color: "text-blue-500" },
+                { icon: Twitter, href: "https://twitter.com", color: "text-sky-500" },
+                { icon: Mail, href: "mailto:ramanoarisonaime15@gmail.com", color: "text-red-500" },
                 { icon: Users, href: "#contributors", color: "text-green-500" }
               ].map((social, index) => (
                 <Button

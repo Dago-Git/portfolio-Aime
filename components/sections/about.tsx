@@ -8,19 +8,23 @@ import { FaDownload, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
 import Image from "next/image"
 
 const skills = [
-  "React/Next.js",
-  "TypeScript",
-  "Node.js",
+  "React/Next.js/React Native",
+  "Vue/Nuxt.js",
+  "JavaScript/TypeScript/Node.js",
+  "Php/Symfony",
+  "MySQL/PostgreSQL",
+  "Figma/xd",
   "Tailwind CSS",
-  "Framer Motion",
+  "Git/GitHub",
   "UI/UX Design",
+  "Agile/Scrum Methodologies",
+  "trello/jira"
 ]
 
 const interests = [
-  { icon: "🚀", label: "Space Exploration" },
-  { icon: "🎮", label: "Gaming" },
-  { icon: "📚", label: "Reading" },
-  { icon: "🎨", label: "Digital Art" },
+  { icon: "🎼", label: "Musique" },
+  { icon: "🎮", label: "Jeux vidéo" },
+  { icon: "⚽", label: "Football" },
 ]
 
 const floatingAnimation = {
@@ -59,14 +63,14 @@ export function AboutSection() {
               className="relative aspect-square rounded-2xl overflow-hidden"
             >
               <Image
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1288&auto=format&fit=crop"
+                src="/img/Moi.jpg"
                 alt="Profile"
                 fill
                 className="object-cover"
                 priority
               />
               <motion.div 
-                className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}
@@ -90,7 +94,7 @@ export function AboutSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">About Me</h2>
+              <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">À propos</h2>
               <AnimatePresence mode="wait">
                 {showBio ? (
                   <motion.p
@@ -101,10 +105,7 @@ export function AboutSection() {
                     transition={{ duration: 0.3 }}
                     className="text-muted-foreground"
                   >
-                    I'm a passionate developer focused on creating beautiful and functional web experiences. 
-                    With expertise in modern web technologies, I bring ideas to life through clean code and 
-                    thoughtful design. My journey in tech started with a fascination for problem-solving and 
-                    has evolved into a career dedicated to crafting intuitive digital solutions.
+                    Je suis un développeur passionné, spécialisé dans la création d’expériences web et mobile à la fois esthétiques et fonctionnelles. Grâce à mon expertise des technologies web modernes, je donne vie aux idées à travers un code propre et un design réfléchi. Mon parcours dans la technologie a commencé par une fascination pour la résolution de problèmes et a évolué vers une carrière dédiée à la conception de solutions numériques intuitives.
                   </motion.p>
                 ) : (
                   <motion.p
@@ -115,7 +116,7 @@ export function AboutSection() {
                     transition={{ duration: 0.3 }}
                     className="text-muted-foreground"
                   >
-                    I'm a passionate developer focused on creating beautiful and functional web experiences...
+                     Je suis un développeur passionné, spécialisé dans la création d’expériences web et mobile...
                   </motion.p>
                 )}
               </AnimatePresence>
@@ -124,7 +125,7 @@ export function AboutSection() {
                 onClick={() => setShowBio(!showBio)}
                 className="mt-2 p-0 h-auto font-semibold text-primary hover:text-primary/80"
               >
-                {showBio ? "Read Less" : "Read More"}
+                {showBio ? "Read Less" : "Voir plus"}
               </Button>
             </motion.div>
 
@@ -136,7 +137,7 @@ export function AboutSection() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="space-y-4"
             >
-              <h3 className="text-xl font-semibold">Core Skills</h3>
+              <h3 className="text-xl font-semibold">Compétences clés</h3>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill, index) => (
                   <motion.button
@@ -181,7 +182,7 @@ export function AboutSection() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="space-y-4"
             >
-              <h3 className="text-xl font-semibold">Interests</h3>
+              <h3 className="text-xl font-semibold">Centres d’intérêt</h3>
               <div className="grid grid-cols-2 gap-4">
                 {interests.map((interest, index) => (
                   <motion.div
@@ -210,10 +211,14 @@ export function AboutSection() {
               transition={{ duration: 0.5, delay: 0.5 }}
               className="flex flex-wrap gap-4"
             >
-              <Button className="bg-gradient-to-r from-primary to-secondary hover:from-primary/80 hover:to-secondary/80 text-primary-foreground">
-                <FaDownload className="mr-2 h-4 w-4" />
-                Download CV
-              </Button>
+              <a
+                href="/pdf/cv.pdf"
+                download
+                className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-primary to-secondary hover:from-primary/80 hover:to-secondary/80 text-white rounded-md font-medium"
+              >
+                <FaDownload className="mr-2 h-4 w-4 " />
+                <p> Download CV</p>
+              </a>
               <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 <FaEnvelope className="mr-2 h-4 w-4" />
                 Contact Me

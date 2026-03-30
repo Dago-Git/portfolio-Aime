@@ -2,15 +2,25 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import Image from 'next/image';
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { FaChevronRight, FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
+// importe l'image depuis le dossier public en tant que module. Next.js
+// renvoie un objet StaticImageData contenant { src, width, height, ... }.
+// Le chemin ne doit pas commencer par "/public" car le dossier public est
+// déjà la racine des ressources statiques.
+import Crm from '@/public/img/1crm.png';
+
+import type { StaticImageData } from 'next/image';
 
 type Project = {
   id: number;
   title: string;
   description: string;
-  image: string;
+  // la propriété peut être soit une URL (chaîne) soit un objet StaticImageData
+  // (résultat d'un import d'image). Cela permet d'utiliser next/image plus tard.
+  image: string | StaticImageData;
   color: string;
   textColor: string;
   details: string;
@@ -24,7 +34,7 @@ const projects: Project[] = [
     id: 1,
     title: "AI-Powered Task Manager",
     description: "An intelligent task management system that uses machine learning to prioritize and categorize tasks.",
-    image: "https://tinyurl.com/226ofh39",
+    image: Crm,
     color: "from-blue-500 to-purple-600",
     textColor: "text-blue-100",
     details: "This project leverages natural language processing to understand task descriptions and automatically assign priorities. It also includes a smart scheduling feature that optimizes your daily workflow.",
@@ -84,7 +94,7 @@ export function ProjectSection() {
               transition={{ duration: 0.5 }}
               className="text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"
             >
-              Featured Projects
+             Projets 
             </motion.h2>
 
             <motion.p
@@ -93,7 +103,7 @@ export function ProjectSection() {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
             >
-              Explore a collection of innovative projects that showcase my expertise in cutting-edge web technologies and creative problem-solving.
+              Découvrez une collection de projets innovants qui mettent en valeur mon expertise dans les technologies de pointe et la résolution créative de problèmes.
             </motion.p>
           </div>
 
@@ -114,14 +124,20 @@ export function ProjectSection() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <motion.img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-48 object-cover rounded-t-lg mb-4"
+                {/* utilise next/image pour gérer les imports et optimiser automatiquement */}
+                <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 + index * 0.1, duration: 0.5 }}
-                />
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    width={400}
+                    height={240}
+                    className="w-full h-48 object-cover rounded-t-lg mb-4"
+                  />
+                </motion.div>
                 <motion.h3
                   className={`text-2xl font-semibold mt-4 ${project.textColor}`}
                   initial={{ y: 20, opacity: 0 }}
@@ -167,9 +183,11 @@ export function ProjectSection() {
               <DialogHeader>
                 <DialogTitle>{selectedProject.title}</DialogTitle>
                 <DialogDescription>
-                  <img 
-                    src={selectedProject.image} 
-                    alt={selectedProject.title} 
+                  <Image
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    width={600}
+                    height={360}
                     className="w-full h-48 object-cover rounded-lg mb-4"
                   />
                   <p className="mb-4">{selectedProject.details}</p>

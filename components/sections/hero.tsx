@@ -5,22 +5,35 @@ import { TypeAnimation } from "react-type-animation"
 import { Button } from "@/components/ui/button"
 import { ChevronDown } from "lucide-react"
 import Link from "next/link"
+import Image from 'next/image';
 
 export function HeroSection() {
   return (
     <motion.section
+      id="home" // Add this id for navigation
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Animated background */}
+      {/* Background image */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 animate-gradient" />
-        <div className="absolute inset-0 bg-grid-white/[0.02] bg-grid-pattern" />
+        <Image
+          src="/img/background.jpg"
+          alt="Background"
+          layout="fill"
+          objectFit="cover"
+          className="opacity-50"
+        />
       </div>
 
-      <div className="container mx-auto px-4 z-10">
+      {/* Grid pattern overlay */}
+      <div className="absolute inset-0 z-10 bg-grid-white/[0.02] bg-grid-pattern" />
+
+      {/* Dark gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 to-transparent w-1/2 z-10" />
+
+      <div className="container mx-auto px-4 z-20">
         <div className="text-center">
           <motion.h1
             initial={{ scale: 0.5, opacity: 0 }}
@@ -28,22 +41,22 @@ export function HeroSection() {
             transition={{ duration: 0.5 }}
             className="text-4xl md:text-6xl font-bold mb-6"
           >
-            Creative Developer
+            Développeur Fullstack
           </motion.h1>
 
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="text-xl md:text-2xl text-muted-foreground mb-8 h-[60px]"
+            className="text-xl md:text-2xl text-muted-foreground mb-8 h-[60px] dark:text-white text-black"
           >
             <TypeAnimation
               sequence={[
-                "Building beautiful web experiences",
+                "Concevoir des expériences web et mobile captivantes",
                 1000,
-                "Crafting intuitive interfaces",
+                "Concevoir des interfaces intuitives.",
                 1000,
-                "Creating engaging animations",
+                "Mettre en place des animations captivantes",
                 1000,
               ]}
               wrapper="span"
@@ -59,16 +72,16 @@ export function HeroSection() {
             className="flex justify-center space-x-4"
           >
             <Link href={"/#projects"}>
-            <Button  size="lg" className="group">
-              View Projects
-              <ChevronDown className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-1" />
-            </Button>
-           </Link>
+              <Button size="lg" className="group text-black ">
+                Voir mes Projets
+                <ChevronDown className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-1" />
+              </Button>
+            </Link>
             <Link href={"/#contact"}>
-            <Button  size="lg" variant="outline">
-              Contact Me
-            </Button>
-              </Link>
+              <Button size="lg" variant="outline">
+                Me Contacter
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </div>
@@ -88,5 +101,5 @@ export function HeroSection() {
         <ChevronDown className="h-6 w-6 text-muted-foreground" />
       </motion.div>
     </motion.section>
-  )
+  );
 }

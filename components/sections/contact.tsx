@@ -87,7 +87,7 @@ export function ContactSection() {
         >
           <div className="p-8 sm:p-12">
             <motion.h2 className="text-3xl font-bold text-center mb-8 text-primary" variants={childVariants}>
-              Get in Touch
+              Contactez-moi
             </motion.h2>
 
             {isSubmitted ? (
@@ -105,7 +105,7 @@ export function ContactSection() {
               <form onSubmit={handleSubmit}>
                 <motion.div className="space-y-6" variants={formVariants}>
                   <motion.div variants={childVariants}>
-                    <Label htmlFor="name" className="text-primary">Name</Label>
+                    <Label htmlFor="name" className="text-primary">Nom</Label>
                     <Input
                       id="name"
                       name="name"
@@ -156,7 +156,7 @@ export function ContactSection() {
                         />
                       ) : (
                         <>
-                          Send Message
+                          Envoyer le message
                           <FaPaperPlane className="ml-2 h-4 w-4" />
                         </>
                       )}

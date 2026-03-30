@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ChevronRight, ChevronDown, X } from 'lucide-react'
 import { GlobalStyles } from '@mui/material';
+import { FaReact, FaNodeJs, FaCss3Alt, FaJs, FaDatabase, FaFigma, FaGitAlt, FaPhp } from "react-icons/fa";
 
 const scrollbarStyles = (
   <GlobalStyles
@@ -41,56 +42,56 @@ export  function SkillSection() {
 
   const skills: Skill[] = [
     { 
-      name: "React", 
+      name: "React/Next.js/React Native", 
       level: 90, 
       icon: "react-icon", 
       description: "Building interactive UIs with React",
       projects: ["E-commerce Platform", "Social Media Dashboard", "Portfolio Website"]
     },
     { 
-      name: "Node.js", 
+      name:  "Vue/Nuxt.js", 
       level: 85, 
       icon: "nodejs-icon", 
       description: "Server-side JavaScript with Node.js",
       projects: ["RESTful API", "Real-time Chat Application", "Task Management System"]
     },
     { 
-      name: "CSS", 
+      name: "Php/Symfony", 
       level: 80, 
       icon: "css-icon", 
       description: "Styling web applications with CSS",
       projects: ["Responsive Landing Page", "CSS Animation Library", "Custom UI Component Kit"]
     },
     { 
-      name: "JavaScript", 
+      name: "JavaScript/TypeScript/Node.js", 
       level: 95, 
       icon: "js-icon", 
       description: "Core language for web development",
       projects: ["Interactive Data Visualization", "Browser Extension", "JavaScript Game Engine"]
     },
     { 
-      name: "TypeScript", 
+      name: "Tailwind CSS", 
       level: 90, 
       icon: "ts-icon", 
       description: "Typed superset of JavaScript",
       projects: ["Enterprise-level CRM", "TypeScript Library", "Angular Application"]
     },
     { 
-      name: "GraphQL", 
+      name: "MySQL/PostgreSQL", 
       level: 75, 
       icon: "graphql-icon", 
       description: "Efficient API queries with GraphQL",
       projects: ["GraphQL API Gateway", "Real-time Data Subscription", "GraphQL Client Integration"]
     },
     { 
-      name: "Python", 
+      name: "Figma/xd", 
       level: 70, 
       icon: "python-icon", 
       description: "Versatile programming language",
       projects: ["Data Analysis Tool", "Machine Learning Model", "Web Scraping Script"]
     },
     { 
-      name: "Docker", 
+      name: "Git/GitHub", 
       level: 65, 
       icon: "docker-icon", 
       description: "Containerization for applications",
@@ -108,16 +109,27 @@ export  function SkillSection() {
 
   const getSkillEmoji = (skillName: string) => {
     const emojiMap: { [key: string]: string } = {
-      "React": "⚛️",
-      "Node.js": "🟢",
-      "CSS": "🎨",
-      "JavaScript": "🟨",
-      "TypeScript": "🔷",
-      "GraphQL": "🔺",
-      "Python": "🐍",
-      "Docker": "🐳"
+      "React/Next.js/React Native": "⚛️",
+      "Vue/Nuxt.js": "🟢",
+      "Php/Symfony": "🎨",
+      "JavaScript/TypeScript/Node.js": "🟨",
+      "MySQL/PostgreSQL": "🔷",
+      "Tailwind CSS": "🔺",
+      "Figma/xd": "🐍",
+      "Git/GitHub": "🐳"
     };
     return emojiMap[skillName] || "🔧";
+  };
+
+  const iconMap: { [key: string]: JSX.Element } = {
+    "React/Next.js/React Native": <FaReact className="w-12 h-12 text-blue-500" />,
+    "Vue/Nuxt.js": <FaNodeJs className="w-12 h-12 text-green-500" />,
+    "Php/Symfony": <FaPhp className="w-12 h-12 text-indigo-500" />, // Updated icon for PHP
+    "JavaScript/TypeScript/Node.js": <FaJs className="w-12 h-12 text-yellow-500" />,
+    "MySQL/PostgreSQL": <FaDatabase className="w-12 h-12 text-indigo-500" />,
+    "Tailwind CSS": <FaCss3Alt className="w-12 h-12 text-teal-500" />,
+    "Figma/xd": <FaFigma className="w-12 h-12 text-pink-500" />,
+    "Git/GitHub": <FaGitAlt className="w-12 h-12 text-orange-500" />,
   };
 
   return (
@@ -135,9 +147,9 @@ export  function SkillSection() {
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="text-3xl md:text-5xl font-bold mb-6 text-primary"
+            className="text-3xl md:text-5xl font-bold mb-6 text-yellow-500"
           >
-            My Skills
+            Mes Compétences
           </motion.h2>
           <motion.p
             initial={{ y: 20, opacity: 0 }}
@@ -145,13 +157,13 @@ export  function SkillSection() {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground mb-8"
           >
-            Here's a collection of my skills with their proficiency levels.
+            Voici une collection de mes compétences avec leurs niveaux de maîtrise.
           </motion.p>
           <Button 
             onClick={() => setShowLevel(!showLevel)} 
             className="mb-8 transition-colors duration-300 hover:bg-purple-600"
           >
-            {showLevel ? "Hide Levels" : "Show Levels"}
+            {showLevel ? "Masquer les niveaux" : "Afficher les niveaux"}
           </Button>
         </div>
 
@@ -295,7 +307,7 @@ export  function SkillSection() {
                         animate={{ opacity: 1, rotate: 0 }}
                         transition={{ delay: 0.5, duration: 0.5 }}
                       >
-                        <img src={`/placeholder.svg?height=48&width=48`} alt={skill.name} className="w-12 h-12" />
+                        {iconMap[skill.name] || <span className="w-12 h-12">🔧</span>}
                       </motion.div>
                       <motion.h3
                         className="text-2xl font-semibold text-white mb-2"
@@ -335,7 +347,7 @@ export  function SkillSection() {
                           }}
                         >
                           <span className="relative z-10">
-                            {expandedSkill === skill.name ? "Less Details" : "More Details"}
+                            {expandedSkill === skill.name ? "Moins de détails" : "Plus de détails"}
                           </span>
                           <motion.span
                             className="absolute inset-0"
@@ -372,7 +384,7 @@ export  function SkillSection() {
               size="lg" 
               className="group transition-colors duration-300 hover:bg-green-600"
             >
-              Show More
+              Voir Plus
               <ChevronDown className="ml-2 h-5 w-5 transition-transform group-hover:translate-y-1" />
             </Button>
           </motion.div>

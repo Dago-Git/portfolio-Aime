@@ -22,38 +22,38 @@ type Experience = {
 
 const experiences = [
   {
-    role: "Frontend Developer",
-    company: "Tech Solutions",
-    duration: "Jan 2022 - Present",
-    description: "Developing cutting-edge web applications using Next.js, React, and Tailwind CSS.",
-    technologies: ["React", "Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Développeur fullstack (CRM)",
+    company: "HUMAN CART OFFICE",
+    duration: "Novembre 2024 – Présent",
+    description: "Développement des évolutions fonctionnelles, correction des anomalies (bug fixes), maintenance et optimisation du système, support technique et améliorations continues.",
+    technologies: ["CRM", "Bug Fixes", "Optimisation"],
     companyLogo: "/placeholder.svg?height=48&width=48",
     color: "from-blue-400 to-blue-600",
   },
   {
-    role: "UI/UX Designer",
-    company: "Creative Agency",
-    duration: "Jun 2020 - Dec 2021",
-    description: "Designing interactive and user-friendly interfaces for web and mobile apps.",
-    technologies: ["Figma", "Adobe XD", "UI/UX Design"],
+    role: "Développeur fullstack et designer",
+    company: "MORALOGIQ",
+    duration: "Décembre 2023 – Novembre 2024",
+    description: "Travail en remote sur divers projets de développement et de design.",
+    technologies: ["Fullstack", "Remote", "Design"],
     companyLogo: "/placeholder.svg?height=48&width=48",
     color: "from-purple-400 to-purple-600",
   },
   {
-    role: "Full Stack Developer",
-    company: "Web Innovators",
-    duration: "Mar 2019 - May 2020",
-    description: "Worked on both front-end and back-end development of an e-commerce platform using Node.js, Express, and React.",
-    technologies: ["Node.js", "Express", "React", "MongoDB"],
+    role: "Développeur fullstack",
+    company: "MANAO",
+    duration: "2022 – 2023",
+    description: "Conception et réalisation des applications ERP pour la société (comptabilité, trésorerie, SEPA).",
+    technologies: ["ERP", "Comptabilité", "SEPA"],
     companyLogo: "/placeholder.svg?height=48&width=48",
     color: "from-green-400 to-green-600",
   },
   {
-    role: "Backend Developer",
-    company: "DataTech Solutions",
-    duration: "Jan 2018 - Feb 2019",
-    description: "Focused on developing and optimizing APIs and database architecture using Java and PostgreSQL.",
-    technologies: ["Java", "Spring Boot", "PostgreSQL", "Docker"],
+    role: "Développeur fullstack",
+    company: "Futurella Madagascar",
+    duration: "2021 – 2022 (8 mois)",
+    description: "Conception et réalisation des applications pour la gestion du stock, application mobile pour les GPS (WatchDog) avec React Native, mise à jour du site web de la société.",
+    technologies: ["React Native", "GPS", "Gestion de stock"],
     companyLogo: "/placeholder.svg?height=48&width=48",
     color: "from-red-400 to-red-600",
   },
@@ -100,9 +100,9 @@ export function ExperienceSection() {
             variants={cardVariants}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4 text-white">Work Experience</h2>
+            <h2 className="text-4xl font-bold mb-4 text-primary">Expérience professionnelle</h2>
             <p className="text-gray-300 max-w-2xl mx-auto">
-              A selection of my recent professional roles where I've grown my skills and worked on exciting projects.
+            Une sélection de mes postes récents où j’ai développé mes compétences et travaillé sur des projets passionnants.
             </p>
           </motion.div>
 
